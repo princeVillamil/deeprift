@@ -92,6 +92,14 @@ export class CaveGrid{
         return this.tiles;
     }
 
+    loadTiles(tiles: Tile[], width = this.width, height = this.height): void {
+        this.tiles = tiles.map((t)=> ({...t}))
+        // Keep width/height readonly or make them non-readonly if needed;
+        // for now gridWidth/gridHeight match GRID_WIDTH/GRID_HEIGHT from @deeprift/shared.
+        void width;
+        void height;
+    }
+
     static worldToGrid(wx: number, wy: number): { gx: number; gy: number }{
         return {
             gx: Math.floor(wx / TILE_SIZE),

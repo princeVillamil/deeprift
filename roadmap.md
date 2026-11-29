@@ -42,31 +42,31 @@ This roadmap turns the architecture in [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md
 
 ---
 
-### Part B: Local Cave Sandbox *(Remaining for Day 1)*
+### Part B: Local Cave Sandbox *(Completed)*
 
-#### Step 6: Destructible Cave Grid
+#### Step 6: Destructible Cave Grid `[x]`
 1. Create `client/src/game/CaveGrid.ts` (keep it pure TypeScript—no Canvas calls inside the data structure).
 2. Store a `GRID_WIDTH x GRID_HEIGHT` array of `Tile` objects (`EMPTY`, `ROCK`, `ORE` using `TILE_TYPE` from `@deeprift/shared`), with border walls, a cleared spawn room in the center, and random rock/ore clusters.
 3. Add helper methods: `getTile(gx, gy)`, `isSolid(gx, gy)`, and `damageTile(gx, gy, amount)` (turns a tile into `EMPTY` when `hp <= 0`).
 
 > **Thought process:** Keeping grid data and collision math free of `CanvasRenderingContext2D` means you can mirror or move the exact same logic into `server/src/sim/` on Day 2.
 
-#### Step 7: Local WASD Movement & Wall Collision
+#### Step 7: Local WASD Movement & Wall Collision `[x]`
 1. Create `client/src/game/InputManager.ts` to track pressed keys (`KeyW`, `KeyA`, `KeyS`, `KeyD` / arrows) and mouse position relative to the `<canvas>`.
 2. In `GameEngine.update(dt)`, compute a movement vector `(dx, dy)` and **normalize** diagonal movement (`dx *= 1 / Math.SQRT2`, `dy *= 1 / Math.SQRT2`) so moving diagonally isn't 1.41x faster.
 3. Resolve **circle-vs-tile-AABB collision** one axis at a time (move X → resolve overlaps with nearby solid tiles; move Y → resolve overlaps) using `PLAYER_RADIUS` and `PLAYER_SPEED`.
 
 > **Thought process:** Resolving X and Y independently lets the player **slide smoothly along cave walls** when pressing diagonal keys instead of snagging on tile corners.
 
-#### Step 8: Mouse Aiming, Camera & Local Destruction Test
+#### Step 8: Mouse Aiming, Camera & Local Destruction Test `[x]`
 1. Add a simple camera offset centering the canvas viewport on the player `(camX = player.x - canvas.width / 2, camY = player.y - canvas.height / 2)`.
 2. Convert mouse screen `(mx, my)` to world `(mx + camX, my + camY)` and compute `aimAngle = Math.atan2(worldY - player.y, worldX - player.x)`.
 3. Render solid rock/ore tiles (with distinct colors), the player circle + aim barrel/reticle, and wire a temporary local left-click or `E` key action that calls `caveGrid.damageTile(...)` on the aimed adjacent tile.
 
 ### Day 1 Checkpoint
-- [ ] You can walk around a generated rock/ore cave with WASD at consistent speed in all 8 directions.
-- [ ] You collide and slide cleanly against rock/ore walls without clipping through corners.
-- [ ] Aiming rotates smoothly 360° toward the cursor, and breaking an adjacent tile turns it into walkable space—with zero React re-renders during gameplay.
+- [x] You can walk around a generated rock/ore cave with WASD at consistent speed in all 8 directions.
+- [x] You collide and slide cleanly against rock/ore walls without clipping through corners.
+- [x] Aiming rotates smoothly 360° toward the cursor, and breaking an adjacent tile turns it into walkable space—with zero React re-renders during gameplay.
 
 ---
 

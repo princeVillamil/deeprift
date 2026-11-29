@@ -4,7 +4,7 @@ import { Hud } from './ui/Hud'
 
 export function App() {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
-    const [status] = useState('Local Sandbox (Init)');
+    const [status, setStatus] = useState('Disconnected');
 
     useEffect(() => {
     const canvas = canvasRef.current;
@@ -18,7 +18,7 @@ export function App() {
     handleResize();
     window.addEventListener('resize', handleResize);
 
-    const engine = new GameEngine(canvas);
+    const engine = new GameEngine(canvas, setStatus);
     engine.start();
 
     return () => {

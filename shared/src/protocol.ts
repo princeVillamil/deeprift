@@ -1,4 +1,4 @@
-import type { TileType } from "./constants.ts";
+import type { TileType } from "./constants.js";
 
 export interface Vec2{
     x: number;
